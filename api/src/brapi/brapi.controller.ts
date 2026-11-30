@@ -8,7 +8,7 @@ export class BrapiController {
 
     @Get()
     async getQuotes() {
-        const quotes = this.brapiService.getQuote(IBOV_TICKERS, 1)
+        const quotes = await this.brapiService.getQuote(IBOV_TICKERS, 1)
         return quotes;
     }
 }
