@@ -3,8 +3,11 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { BrapiModule } from './brapi/brapi.module.js';
 import { ConfigModule } from '@nestjs/config';
-import { z } from 'zod';
 import { HealthModule } from './health/health.module.js';
+import { JobsModule } from './jobs/jobs.module.js';
+import { ScheduleModule } from '@nestjs/schedule';
+import { PrismaModule } from './prisma/prisma.module.js';
+import { z } from 'zod';
 
 @Module({
   imports: [
@@ -12,10 +15,14 @@ import { HealthModule } from './health/health.module.js';
       isGlobal: true,
       validationSchema: z.object({
         BRAPI_TOKEN: z.string().min(1),
+        DATABASE_URL: z.string().min(1),
       }),
     }),
+    ScheduleModule.forRoot(),
+    JobsModule,
     BrapiModule,
     HealthModule,
+    PrismaModule,
   ],
   controllers: [AppController],
   providers: [AppService],

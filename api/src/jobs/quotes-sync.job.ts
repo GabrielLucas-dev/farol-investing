@@ -1,8 +1,9 @@
 import { Cron } from '@nestjs/schedule';
 import { BrapiService } from '../brapi/brapi.service.js';
 import { IBOV_TICKERS } from '../util/ibov-tickers.js';
-import { Logger } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 
+@Injectable()
 export class QuotesSyncJob {
   private readonly logger = new Logger(QuotesSyncJob.name);
 

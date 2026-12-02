@@ -6,7 +6,8 @@ import { ApiFetch } from '../util/apiFetch.js';
 
 @Module({
   imports: [],
-  controllers: [ BrapiController ],
-  providers: [ BrapiService, BrapiClient, ApiFetch ],
+  controllers: [BrapiController],
+  providers: [BrapiService, BrapiClient, ApiFetch],
+  exports: [BrapiService]
 })
 export class BrapiModule {}
