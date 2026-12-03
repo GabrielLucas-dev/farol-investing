@@ -8,6 +8,7 @@ import { JobsModule } from './jobs/jobs.module.js';
 import { ScheduleModule } from '@nestjs/schedule';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { z } from 'zod';
+import { AssetsModule } from './assets/assets.module.js';
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { z } from 'zod';
     BrapiModule,
     HealthModule,
     PrismaModule,
+    AssetsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
