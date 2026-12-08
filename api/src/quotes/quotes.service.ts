@@ -21,15 +21,7 @@ export class QuotesService {
   }
 
   async findAllQuotes() {
-    try{
-        const rows = await this.quotesRepository.findAllQuotes();
-        if(rows.length === 0) {
-            throw new Error("Erro ao buscar ações...")
-        }
-        return rows
-    } catch(error: any) {
-        throw new Error(`Erro do servidor [quotesRepository.findAllQuotes()]:\n ${error}`)
-    }
+    return this.quotesRepository.findAllQuotes();
   }
 
   async findAllTickers() {

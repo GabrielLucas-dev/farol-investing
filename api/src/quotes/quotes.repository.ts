@@ -22,7 +22,12 @@ export class QuotesRepository {
 
   async findAllQuotes() {
     const rows = await this.prisma.quote.findMany({
-      select: { asset: true, tradingDate: true, close: true, marketTime: true },
+      select: {
+        asset: { select: { ticker: true, name: true } },
+        tradingDate: true,
+        close: true,
+        marketTime: true,
+      },
     });
     return rows;
   }
