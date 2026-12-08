@@ -20,6 +20,21 @@ export class QuotesRepository {
     return rows;
   }
 
+  async findAllQuotes() {
+    const rows = await this.prisma.quote.findMany({
+      select: { asset: true, tradingDate: true, close: true, marketTime: true },
+    });
+    return rows;
+  }
+
+  async findAllTickers() {
+    const rows = await this.prisma.asset.findMany({
+      select: { ticker: true },
+      orderBy: { ticker: 'asc' },
+    });
+    return rows.map((a) => a.ticker);
+  }
+
   async upsertMany(quotes: QuoteInput[]) {
     await this.prisma.$transaction(
       quotes.map(({ assetId, tradingDate, close, marketTime }) =>

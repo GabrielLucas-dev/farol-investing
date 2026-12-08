@@ -1,5 +1,5 @@
-// Nomes obtidos na brapi (campo longName). Ao incluir um ticker em IBOV_TICKERS,
-// inclua o nome aqui também.
+// Ativos cadastrados pelo seed (ticker: nome). Nomes obtidos na brapi (campo
+// longName). Para acompanhar um novo ativo, inclua-o aqui e rode o seed.
 export const ASSET_NAMES: Record<string, string> = {
   VALE3: 'Vale S.A.',
   ITUB4: 'Itau Unibanco Holding SA Pfd',
