@@ -1,4 +1,4 @@
-import { Controller, Get } from '@nestjs/common';
+import { Controller, Get, Param, ParseUUIDPipe } from '@nestjs/common';
 import { AssetsService } from './assets.service.js';
 
 @Controller('assets')
@@ -9,5 +9,11 @@ export class AssetsController {
     async getAssets() {
         const assets = await this.assetsService.getAssets()
         return assets
+    }   
+
+    @Get('/:id')
+    async getAssetById(@Param('id', ParseUUIDPipe) id: string) {
+        const asset = await this.assetsService.getAssetById(id)
+        return asset
     }
 }
