@@ -40,6 +40,10 @@ export class BrapiService {
         for(let attempt = 0; ; attempt++) {
             try {
                 const response = await this.brapiClient.getQuote(symbol)
+                // The type is not checked at runtime: fail only this symbol, not the whole run.
+                if(!Array.isArray(response.results)) {
+                    throw new Error(`Resposta da brapi sem results para ${symbol}`)
+                }
                 return response.results
             } catch(err) {
                 const isRateLimit = err instanceof HttpError && err.status === 429
