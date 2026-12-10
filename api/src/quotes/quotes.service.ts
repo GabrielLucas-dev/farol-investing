@@ -20,6 +20,14 @@ export class QuotesService {
     return rows;
   }
 
+  async findAllQuotes() {
+    return this.quotesRepository.findAllQuotes();
+  }
+
+  async findAllTickers() {
+    return this.quotesRepository.findAllTickers();
+  }
+
   async saveQuotes(quotes: BrapiQuote[]) {
     const assets = await this.quotesRepository.findAssetsByTickers(
       quotes.map((q) => q.symbol),
@@ -36,7 +44,7 @@ export class QuotesService {
         skipped.push(symbol);
         continue;
       }
-      // Um item incompleto não pode impedir a gravação dos demais.
+      
       const marketTime = new Date(data?.regularMarketTime ?? '');
       if (
         Number.isNaN(marketTime.getTime()) ||

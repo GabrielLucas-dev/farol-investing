@@ -1,6 +1,5 @@
 import { Cron } from '@nestjs/schedule';
 import { BrapiService } from '../brapi/brapi.service.js';
-import { IBOV_TICKERS } from '../util/ibov-tickers.js';
 import { Injectable, Logger } from '@nestjs/common';
 import { QuotesService } from '../quotes/quotes.service.js';
 
@@ -19,7 +18,13 @@ export class QuotesSyncJob {
     waitForCompletion: true,
   })
   async handleDailySync() {
-    const { results, failed } = await this.brapiService.getQuote(IBOV_TICKERS);
+    const tickers = await this.quotesService.findAllTickers();
+    if (!tickers.length) {
+      this.logger.warn('Nenhum ativo no banco; rode o seed (prisma db seed)');
+      return;
+    }
+
+    const { results, failed } = await this.brapiService.getQuote(tickers);
 
     this.logger.log(
       `Cotações: ${results.length} ok, ${failed.length} com falha`,
