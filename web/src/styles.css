@@ -17,10 +17,36 @@
     --cor-dourado: #B8821F;
     --cor-dourado-texto: #9A6A12;
     --cor-perigo: #B3322F;
+    --cor-perigo-fundo: #FBE6E5;
+    --cor-sucesso: #1F7A4D;
+    --cor-sucesso-fundo: #E3F3EA;
 }
 
 body {
     font-family: "JetBrains Mono", monospace;
     color: var(--cor-texto);
     background-color: var(--cor-fundo);
+}
+
+/* Cartão de seção (usado na home) */
+.cartao {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+}
+
+.cartao-titulo {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.cartao-subtitulo {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--cor-texto-secundario);
 }

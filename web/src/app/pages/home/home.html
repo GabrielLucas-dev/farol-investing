@@ -1,1 +1,88 @@
-<app-sidebar />
+<section style="display: flex">
+  <!-- HOME -->
+  <div>
+    <app-sidebar />
+  </div>
+
+  <div class="home-conteudo">
+    <section class="home-header">
+      <label class="home-search">
+        <img src="icons/search.svg" alt="" width="18" height="18" />
+        <input
+          type="text"
+          placeholder="Buscar ativo (ex.: PETR4 ou Petrobras)"
+          aria-label="Buscar ativo"
+        />
+        <kbd class="home-search-atalho">/</kbd>
+      </label>
+
+      <div class="home-actions">
+        <button type="button" class="home-tema" aria-label="Alternar tema">
+          <img src="icons/moon.svg" alt="" width="18" height="18" />
+        </button>
+
+        <button type="button" class="home-usuario" aria-label="Menu do usuário">
+          <span class="home-usuario-avatar" aria-hidden="true">{{ inicial }}</span>
+          <span class="home-usuario-nome">{{ nome }}</span>
+          <img src="icons/chevron-down.svg" alt="" width="16" height="16" />
+        </button>
+      </div>
+    </section>
+
+    <section class="home-saudacao">
+      <h1>{{ saudacao }}, {{ nome }}</h1>
+      <div class="home-mercado">
+        <span class="home-mercado-status">
+          <img src="icons/dot.svg" alt="" width="8" height="8" />
+          Mercado fechado
+        </span>
+        <span class="home-mercado-info">{{ ultimaCotacao }}</span>
+      </div>
+    </section>
+
+    <app-main-assets />
+
+    <section class="cartao" aria-labelledby="noticias-titulo">
+      <header class="home-noticias-cabecalho">
+        <div>
+          <h2 id="noticias-titulo" class="cartao-titulo">Notícias da semana e ideias para estudar</h2>
+          <p class="cartao-subtitulo">
+            Resumo gerado a partir de fontes públicas, sempre com justificativa e link.
+          </p>
+        </div>
+        <span class="home-noticias-semana">Semana de 02/11 a 08/11 · gerado em 09/11</span>
+      </header>
+
+      <p class="home-noticias-resumo">
+        Os juros futuros recuaram e o debate fiscal segue no centro das atenções. Energia elétrica,
+        bancos e mineração aparecem entre os temas mais citados da semana, o que pode ser um bom
+        ponto de partida para revisar premissas e margens de segurança.
+      </p>
+
+      <div class="home-ideias">
+        @for (ideia of ideias; track ideia.ticker) {
+          <article class="home-ideia">
+            <div class="home-ideia-ticker">
+              <span class="home-ideia-chip">{{ ideia.ticker }}</span>
+              <span class="home-ideia-setor">{{ ideia.setor }}</span>
+            </div>
+            <h3>{{ ideia.titulo }}</h3>
+            <p>{{ ideia.texto }}</p>
+            <span class="home-ideia-fonte">
+              <img src="icons/link.svg" alt="" width="14" height="14" />
+              {{ ideia.fonte }}
+            </span>
+          </article>
+        }
+      </div>
+
+      <aside class="home-aviso">
+        <img src="icons/info.svg" alt="" width="18" height="18" />
+        <p>
+          Conteúdo para estudo. Não é recomendação de compra ou venda. O preço teto é uma estimativa
+          baseada em premissas, não uma promessa de retorno.
+        </p>
+      </aside>
+    </section>
+  </div>
+</section>

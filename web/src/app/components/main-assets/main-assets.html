@@ -1,0 +1,75 @@
+<section class="cartao" aria-labelledby="ranking-titulo">
+  <header>
+    <h2 id="ranking-titulo" class="cartao-titulo">Ações mais descontadas</h2>
+    <p class="cartao-subtitulo">
+      As 5 maiores margens de segurança por setor, calculadas pelos métodos de preço teto (Bazin,
+      Graham, Gordon e DCF).
+    </p>
+  </header>
+
+  <div class="abas" role="group" aria-label="Setor">
+    @for (setor of setores; track setor) {
+      <button
+        type="button"
+        class="aba"
+        [class.ativa]="setor === setorAtivo()"
+        [attr.aria-pressed]="setor === setorAtivo()"
+        (click)="selecionarSetor(setor)"
+      >
+        {{ setor }}
+      </button>
+    }
+  </div>
+
+  <div class="tabela-wrapper">
+    <table class="tabela">
+      <colgroup>
+        <col />
+        <col style="width: 120px" />
+        <col style="width: 132px" />
+        <col style="width: 108px" />
+        <col style="width: 166px" />
+        <col style="width: 124px" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">Ativo</th>
+          <th scope="col" class="direita">Preço</th>
+          <th scope="col" class="direita">Preço teto</th>
+          <th scope="col" class="direita">Margem</th>
+          <th scope="col">Selo</th>
+          <th scope="col">Métodos</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (linha of linhas; track linha.ticker) {
+          <tr>
+            <td>
+              <span class="ativo-ticker">{{ linha.ticker }}</span>
+              <span class="ativo-nome">{{ linha.nome }}</span>
+            </td>
+            <td class="direita preco">{{ formatarMoeda(linha.preco) }}</td>
+            <td class="direita preco-teto">{{ formatarMoeda(linha.precoTeto) }}</td>
+            <td
+              class="direita margem"
+              [class.positiva]="linha.selo === 'Descontada'"
+              [class.negativa]="linha.selo === 'Cara'"
+            >
+              {{ formatarMargem(linha.margem) }}
+            </td>
+            <td><app-selo [status]="linha.selo" /></td>
+            <td class="metodos">{{ linha.metodos }} de 4</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <footer class="rodape">
+    <span>Dados de exemplo · ordenado pela margem de segurança dos métodos aplicáveis</span>
+    <button type="button" class="ver-todos">
+      Ver todos os setores
+      <img src="icons/chevron-right.svg" alt="" width="16" height="16" />
+    </button>
+  </footer>
+</section>

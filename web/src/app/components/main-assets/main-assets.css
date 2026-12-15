@@ -1,0 +1,165 @@
+:host {
+  display: block;
+}
+
+/* Abas de setor */
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.aba {
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cor-texto-secundario);
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.aba:not(.ativa):hover {
+  background-color: var(--cor-primaria-suave);
+}
+
+.aba.ativa {
+  font-weight: 600;
+  color: var(--cor-superficie);
+  background-color: var(--cor-primaria);
+  border-color: var(--cor-primaria);
+}
+
+.aba:focus-visible,
+.ver-todos:focus-visible {
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+/* Tabela */
+.tabela-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+}
+
+.tabela {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.tabela th,
+.tabela td {
+  padding: 0 8px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tabela th:first-child,
+.tabela td:first-child {
+  padding-left: 20px;
+}
+
+.tabela th:last-child,
+.tabela td:last-child {
+  padding-right: 20px;
+}
+
+.tabela th {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  background-color: var(--cor-primaria-suave);
+}
+
+.tabela td {
+  padding-top: 14px;
+  padding-bottom: 14px;
+  font-size: 14px;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.tabela .direita {
+  text-align: right;
+}
+
+.ativo-ticker {
+  display: block;
+  font-weight: 600;
+  color: var(--cor-texto);
+}
+
+.ativo-nome {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+}
+
+.preco {
+  font-weight: 500;
+  color: var(--cor-texto);
+}
+
+.preco-teto {
+  font-weight: 600;
+  color: var(--cor-dourado-texto);
+}
+
+.margem {
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+}
+
+.margem.positiva {
+  color: var(--cor-sucesso);
+}
+
+.margem.negativa {
+  color: var(--cor-perigo);
+}
+
+.metodos {
+  font-size: 13px;
+  color: var(--cor-texto-secundario);
+}
+
+/* Rodapé */
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 12px;
+  color: var(--cor-texto-secundario);
+}
+
+.ver-todos {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cor-primaria);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.ver-todos:hover {
+  text-decoration: underline;
+}
