@@ -64,4 +64,8 @@ export class QuotesService {
     await this.quotesRepository.upsertMany(rows);
     return { saved: rows.length, skipped, invalid };
   }
+
+  async findLatestQuotes() {
+    return this.quotesRepository.findLatestQuotes();
+  }
 }

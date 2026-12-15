@@ -51,4 +51,21 @@ export class QuotesRepository {
       ),
     );
   }
+
+  /** Última cotação gravada de cada ativo (ativos sem nenhuma cotação ficam de fora). */
+  async findLatestQuotes() {
+    const rows = await this.prisma.asset.findMany({
+      orderBy: { ticker: 'asc' },
+      select: {
+        ticker: true,
+        name: true,
+        quotes: {
+          orderBy: { tradingDate: 'desc' },
+          take: 1,
+          select: { tradingDate: true, close: true, marketTime: true },
+        },
+      },
+    });
+    return rows.filter((asset) => asset.quotes.length > 0);
+  }
 }

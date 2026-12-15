@@ -10,4 +10,10 @@ export class QuotesController {
     const rows = await this.quotesService.findAllQuotes()
     return rows
   }
+
+  @Get('/latest')
+  async findLatestQuotes() {
+    const rows = await this.quotesService.findLatestQuotes()
+    return rows
+  }
 }
